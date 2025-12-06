@@ -11,7 +11,7 @@ export default function Home() {
           Browse categories from the Lookrooz API
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <Link
             href="/categories"
             className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow border border-gray-200"
@@ -29,6 +29,16 @@ export default function Home() {
             <h2 className="text-2xl font-semibold mb-2">All Categories</h2>
             <p className="text-gray-600">
               View all categories in a single page
+            </p>
+          </Link>
+
+          <Link
+            href="/products"
+            className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow border border-gray-200"
+          >
+            <h2 className="text-2xl font-semibold mb-2">Browse Products</h2>
+            <p className="text-gray-600">
+              Filter and search products by categories and more
             </p>
           </Link>
         </div>

@@ -40,3 +40,68 @@ export interface GetCategoriesParams {
   sort?: string; // JSON string
 }
 
+// Product API Types
+export interface FilterProductDto {
+  search?: string;
+  categories?: Array<{ id: string }>;
+  brand?: { id: string };
+  minPrice?: number;
+  maxPrice?: number;
+  tags?: Array<{ id: string }>;
+}
+
+export interface SortDto {
+  orderBy: string;
+  order: 'asc' | 'desc';
+}
+
+export interface GetProductsParams {
+  page?: number;
+  limit?: number;
+  filters?: string; // JSON string of FilterProductDto
+  sort?: string; // JSON string of SortDto[]
+}
+
+export interface Product {
+  id: string | number;
+  name: string;
+  title?: string;
+  description?: string;
+  price: number;
+  discount?: number;
+  brand?: {
+    id: string;
+    name: string;
+  };
+  categories?: Array<{
+    id: string;
+    name: string;
+  }>;
+  tags?: Array<{
+    id: string;
+    name: string;
+  }>;
+  photo?: File; // Main product photo (singular)
+  gallery?: File[]; // Additional product photos
+  photos?: File[]; // Alias for backward compatibility
+  stock?: number;
+  reserved?: number;
+  isAvailable?: boolean;
+  maxPurchase?: number;
+  minPurchase?: number;
+  isFavorite?: boolean | null;
+  status?: string | null;
+  label?: string | null;
+  startTime?: string | null;
+  endTime?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProductPaginationResponse {
+  data: Product[];
+  page: number;
+  limit: number;
+  total: number;
+}
+
